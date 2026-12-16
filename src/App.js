@@ -6,9 +6,9 @@ import Button from "@mui/material/Button";
 import ParticlesBg from "particles-bg";
 
 function App() {
-  const CATCH_PHRASE = "Convert your images to fun memes in seconds.";
+  const CATCH_PHRASE = "Explore a meme preview.";
   const DESCRIPTION =
-    "We use Generative AI to create fun memes based on your images / NFTs to help you express your emotions and showcase your creativity.";
+    "Choose a local image and compare its preview with sample memes.";
 
   const MsgContainer = styled.div`
     min-height: 800px;
@@ -48,9 +48,13 @@ function App() {
 
   const [file, setFile] = useState();
   const handleFileUpload = (e) => {
-    console.log(e.target.files);
-    setFile(URL.createObjectURL(e.target.files[0]));
+    const image = e.target.files[0];
+    if (image) setFile(URL.createObjectURL(image));
   };
+
+  React.useEffect(() => () => {
+    if (file) URL.revokeObjectURL(file);
+  }, [file]);
 
   const itemData = [
     {
@@ -84,7 +88,6 @@ function App() {
             <input
               hidden
               accept="image/*"
-              multiple
               type="file"
               onChange={handleFileUpload}
             />
@@ -93,13 +96,13 @@ function App() {
         </StepsContainer>
         <StepsContainer>
           <Step>Preview</Step>
-          <ImagePreview src={file} />
+          {file && <ImagePreview src={file} alt="Selected image" />}
         </StepsContainer>
         <ResultContainer>
-          <Step>AI Generated Memes</Step>
+          <Step>Example memes</Step>
           <ImageList>
             {itemData.map((item) => (
-              <ImagePreview src={file ? item.img : undefined} />
+              <ImagePreview key={item.img} alt="Example meme" src={file ? item.img : undefined} />
             ))}
           </ImageList>
         </ResultContainer>

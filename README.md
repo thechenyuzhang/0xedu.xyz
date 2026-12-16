@@ -1,25 +1,21 @@
-# What is NFM
+# 0xedu • Collectible meme previews
 
-NFM is non-fungible memes. You can generate memes using this web app.
+Select an image to see a local preview beside a set of example memes. The interface explores the idea of turning personal images or collectibles into expressive variations.
 
-### `npm start`
+## How it works
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+In [App.js](src/App.js), follow `handleFileUpload` into the image preview and `itemData` into the examples. [The stylesheet](src/App.css) controls presentation. The selected image uses a browser object URL.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Start the React app, choose a disposable image, change it and cancel a subsequent selection. The preview should retain the most recent valid selection. Replaced object URLs are released when the selection changes or the component unmounts.
 
-### CLoudfront URL
+## Local setup
 
-https://d2q8f4rcjlfucx.cloudfront.net/
+```sh
+npm ci && npm start
+```
 
-### Next step
+## What you can inspect
 
-1. set up github to cloudfront deployment
-2. work on AI algorithems
+The result area uses predefined examples. It does not demonstrate newly generated images, inherited traits or an on-chain transaction.
 
-
-### What does it look like?
-<img width="1902" alt="Screenshot 2023-02-03 at 8 38 16 PM" src="https://user-images.githubusercontent.com/22360911/216739578-f9c0bce2-bc3f-4c81-b7bf-2c7fcea1eb72.png">
-<img width="1353" alt="Screenshot 2023-02-03 at 8 38 54 PM" src="https://user-images.githubusercontent.com/22360911/216739580-de0f422f-0993-42bd-8e37-ead449cf2bc7.png">
+Local verification covered syntax in 5 JavaScript or TypeScript files. The command above is a setup path. A complete application build remains unverified.
