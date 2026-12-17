@@ -1,33 +1,26 @@
-# 0xedu · Collectible meme previews
+# 0xedu · What changes when you choose a meme?
 
-Select an image to see a local preview beside a set of example memes. The interface explores the idea of turning personal images or collectibles into expressive variations.
+I was interested in how two digital collectibles might pass traits to a new meme. This React prototype captures the first interaction, comparing an image from your computer with [three sample GIFs](public/gifs). The distinction between a chosen input and a fixed example is visible in the code.
 
-## What changes when a file is selected?
+## Try replacing an image
 
-The local preview and the example collection serve different purposes. A reader can tell them apart by following one short interaction.
-
-| Action | Expected preview | Example collection |
+| Interaction | Preview | Example strip |
 |---|---|---|
-| Select image A | Image A appears | Unchanged |
-| Replace with image B | Image B replaces A | Unchanged |
-| Cancel the next picker | Image B remains | Unchanged |
+| Choose image A | Browser creates a URL for A | Three cats |
+| Choose image B | B replaces A and the old URL is released | Same three cats |
+| Cancel another selection | B stays visible | Same three cats |
 
-The interesting implementation detail is the lifetime of a browser object URL. Holding on to every URL would keep references to previously selected files. Releasing it too early could leave the current preview unreadable.
+In [`handleFileUpload`](src/App.js#L49-L72), only a valid selection changes the file state. The effect releases the previous object URL on replacement and the current one on unmount. A separate `itemData` array supplies the examples.
 
-## Implementation
+A local preview makes the interaction cheap to try. It leaves a harder design question open. Which visible traits came from each parent, and how could someone verify that? The sample GIFs are fixed assets. Trait inheritance, image generation and on-chain transactions are outside this build.
 
-In [App.js](src/App.js), follow `handleFileUpload` into the image preview and `itemData` into the examples. [The stylesheet](src/App.css) controls presentation. The selected image uses a browser object URL.
-
-Start the React app, choose a disposable image, change it and cancel a subsequent selection. The preview should retain the most recent valid selection. Replaced object URLs are released when the selection changes or the component unmounts.
-
-## Run locally
+<details>
+<summary>Run the preview</summary>
 
 ```sh
 npm ci && npm start
 ```
 
-## Prototype scope
+Use two disposable images and compare the sequence above with the rendered [React view](src/App.js) and [styles](src/App.css). To examine object lifetime, inspect `URL.createObjectURL` and `URL.revokeObjectURL` during replacement and unmount.
 
-The result area uses predefined examples. It does not demonstrate newly generated images, inherited traits or an on-chain transaction.
-
-The next useful test is to repeat the replacement sequence, unmount the view and confirm that no old previews remain in use.
+</details>
